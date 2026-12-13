@@ -1959,11 +1959,20 @@ def render_reports() -> None:
             )
             st.markdown("")
             with st.container(border=True):
-                fig, ax = plt.subplots(figsize=(8.5, 3.6), facecolor="#FFFFFF")
+                fig, ax = plt.subplots(figsize=(9, 4), facecolor="#F8FAFC")
+                ax.set_facecolor("#F8FAFC")
                 top_delayed = delayed_df.head(10)
                 y = np.arange(len(top_delayed))
-                max_d = max(top_delayed["delay_minutes"].max(), 1)
-                ax.barh(y, top_delayed["delay_minutes"], color="#EF4444", height=0.52)
+                max_d = max(top_delayed["delay_minutes"].max(), 1) 
+                ax.barh(
+                    y,
+                    top_delayed["delay_minutes"],
+                    color="#2563EB",
+                    height=0.58,
+                    edgecolor="#1D4ED8",
+                    linewidth=0.8
+                )
+                
                 ax.set_xlim(0, max_d * 1.18)
                 ax.set_yticks(y)
                 ax.set_yticklabels(top_delayed["order_id"])
