@@ -809,9 +809,11 @@ with st.sidebar:
     page = NAV_ITEMS[selected_nav]
     st.divider()
 
-    if st.button(" Logout", use_container_width=True):
-        st.session_state.user = None
-        st.rerun()
+    section[data-testid="stSidebar"] .stButton button {
+    color: #000000 !important;
+    background: #FFFFFF !important;
+    font-weight: 700 !important;
+}
     sidebar_metrics = db.get_dashboard_metrics()
     st.markdown('<div class="sidebar-section-label" style="margin-top:0.85rem;">Live Operations Pulse</div>', unsafe_allow_html=True)
     st.markdown(
