@@ -812,7 +812,10 @@ with st.sidebar:
         label_visibility="collapsed",
     )
     page = NAV_ITEMS[selected_nav]
-    st.divider()
+        st.divider()
+    if st.button("🚪 Logout", use_container_width=True):
+        st.session_state.user = None
+        st.rerun()
 
 
     sidebar_metrics = db.get_dashboard_metrics()
