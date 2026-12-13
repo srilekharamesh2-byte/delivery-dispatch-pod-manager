@@ -587,7 +587,10 @@ if "user" not in st.session_state:
     password = st.text_input("Password", type="password")
 
     if st.button("Login"):
-        account = db.authenticate_user(username, password)
+    if not username.strip() or not password:
+        st.error("Please enter both username and password.")
+    else:
+        account = db.authenticate_user(username.strip(), password)
 
         if account and account["role"] == role.lower():
             st.session_state.user = account
@@ -595,7 +598,7 @@ if "user" not in st.session_state:
         else:
             st.error("Invalid username or password.")
 
-    st.stop()
+st.stop()
 
 
 # ---------------------------------------------------------------------------
