@@ -768,6 +768,16 @@ if isinstance(st.session_state.user, dict) and st.session_state.user.get("role")
 
     st.stop()
 
+NAV_ITEMS = {
+    "📊 Dashboard": "Dashboard",
+    "👥 Customer Management": "Customer Management",
+    "🗺️ Zone Management": "Zone Management",
+    "📦 Order Management": "Order Management",
+    "🚴 Rider Management": "Rider Management",
+    "⚡ Rider Assignment": "Rider Assignment",
+    "📍 Delivery Tracking": "Delivery Tracking",
+    "📈 Reports & Export": "Reports & Export",
+}
 with st.sidebar:
      
     st.markdown(    
