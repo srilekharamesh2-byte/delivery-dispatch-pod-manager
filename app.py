@@ -746,17 +746,7 @@ def parse_dt_parts(dt_str: Optional[str]) -> tuple[datetime.date, time]:
 # SIDEBAR NAVIGATION (DARK NAVY-BLUE)
 # ---------------------------------------------------------------------------
 
-NAV_ITEMS = {
-    st.title("Rider Dashboard")
-    st.write(f"Welcome, {st.session_state.user['username']}")
-
-    st.info("Rider login is active. Assigned deliveries will appear here.")
-
-    if st.button("Logout"):
-        st.session_state.user = None
-        st.rerun()
-
-    st.stop()
+    NAV_ITEMS = {
     "📊  Dashboard": "Dashboard",
     "👥  Customer Management": "Customer Management",
     "🗺️  Zone Management": "Zone Management",
@@ -767,18 +757,20 @@ NAV_ITEMS = {
     "📈  Reports & Export": "Reports & Export",
 }
 
-with st.sidebar:if st.session_state.user["role"] == "rider":
+if st.session_state.user["role"] == "rider":
     st.title("Rider Dashboard")
     st.write(f"Welcome, {st.session_state.user['username']}")
-
-    st.info("Rider login is active. Assigned deliveries will appear here.")
+    st.info("Rider login is active.")
 
     if st.button("Logout"):
         st.session_state.user = None
         st.rerun()
 
     st.stop()
-    st.markdown(
+
+with st.sidebar:
+     
+    st.markdown(    
         """
         <div class="sidebar-brand">
             <div class="sidebar-brand-eyebrow">Logistics Control Tower</div>
