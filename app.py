@@ -579,7 +579,6 @@ if admin_user and admin_pass:
         pass
 if "user" not in st.session_state:
     st.session_state.user = None
-    if st.session_state.user is None:
     st.title("Delivery Dispatch & Proof-of-Delivery Manager")
     st.subheader("Login")
 
