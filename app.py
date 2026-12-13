@@ -757,7 +757,7 @@ def parse_dt_parts(dt_str: Optional[str]) -> tuple[datetime.date, time]:
     "📈  Reports & Export": "Reports & Export",
 }
 
-if st.session_state.user["role"] == "rider":
+if isinstance(st.session_state.user, dict) and st.session_state.user.get("role") == "rider":
     st.title("Rider Dashboard")
     st.write(f"Welcome, {st.session_state.user['username']}")
     st.info("Rider login is active.")
