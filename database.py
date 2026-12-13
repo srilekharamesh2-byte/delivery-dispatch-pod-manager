@@ -11,6 +11,8 @@ from __future__ import annotations
 import os
 import re
 import sqlite3
+import hashlib
+import secrets
 from contextlib import contextmanager
 from datetime import datetime, timedelta
 from io import BytesIO
@@ -32,7 +34,32 @@ ACTIVE_WORKLOAD_STATUSES = ("Assigned", "Pickup", "In Transit")
 class ValidationError(ValueError):
     """Raised when user input or business rules fail validation."""
 
+def hash_password(password: str) -> str:
+    salt = secrets.token_bytes(16)
+    password_hash = hashlib.pbkdf2_hmac(
+        "sha256",
+        password.encode("utf-8"),
+        salt,
+        200000
+    )
+    return salt.hex() + "$" + password_hash.hex()
 
+
+def verify_password(password: str, stored_hash: str) -> bool:
+    try:
+        salt_hex, hash_hex = stored_hash.split("$")
+        salt = bytes.fromhex(salt_hex)
+        expected_hash = bytes.fromhex(hash_hex)
+
+        actual_hash = hashlib.pbkdf2_hmac(
+            "sha256",
+            password.encode("utf-8"),
+            salt,
+            200000
+        )
+        return secrets.compare_digest(actual_hash, expected_hash)
+    except (ValueError, TypeError):
+        return False
 def _now_str() -> str:
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -162,6 +189,14 @@ def init_db(db_path: str = DB_PATH, seed: bool = True) -> None:
                 notes TEXT NOT NULL DEFAULT '',
                 pod_reference TEXT NOT NULL DEFAULT '',
                 event_time TEXT NOT NULL
+                            );
+
+            CREATE TABLE IF NOT EXISTS user_accounts (
+                username TEXT PRIMARY KEY,
+                password_hash TEXT NOT NULL,
+                role TEXT NOT NULL CHECK (role IN ('admin', 'rider')),
+                rider_id TEXT UNIQUE REFERENCES riders(rider_id)
+                    ON UPDATE CASCADE ON DELETE CASCADE
             );
             """
         )
