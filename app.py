@@ -22,6 +22,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import streamlit as st
+import os
 
 import database as db
 
@@ -568,6 +569,8 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 # Initialize database & sample demonstration data
 db.init_db(seed=True)
+if "user" not in st.session_state:
+    st.session_state.user = None
 
 
 # ---------------------------------------------------------------------------
