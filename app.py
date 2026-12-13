@@ -807,7 +807,11 @@ with st.sidebar:
         label_visibility="collapsed",
     )
     page = NAV_ITEMS[selected_nav]
+    st.divider()
 
+    if st.button("🚪 Logout", use_container_width=True):
+        st.session_state.user = None
+        st.rerun()
     sidebar_metrics = db.get_dashboard_metrics()
     st.markdown('<div class="sidebar-section-label" style="margin-top:0.85rem;">Live Operations Pulse</div>', unsafe_allow_html=True)
     st.markdown(
