@@ -115,7 +115,29 @@ def get_connection(db_path: str = DB_PATH):
         raise
     finally:
         conn.close()
+def create_user_account(username, password, role, rider_id=None):
+    with get_connection() as conn:
+        conn.execute(
+            """
+            INSERT INTO user_accounts
+            (username, password_hash, role, rider_id)
+            VALUES (?, ?, ?, ?)
+            """,
+            (username, hash_password(password), role, rider_id)
+        )
 
+
+def authenticate_user(username, password):
+    with get_connection() as conn:
+        account = conn.execute(
+            "SELECT * FROM user_accounts WHERE username = ?",
+            (username,)
+        ).fetchone()
+
+    if account and verify_password(password, account["password_hash"]):
+        return dict(account)
+
+    return None
 
 def init_db(db_path: str = DB_PATH, seed: bool = True) -> None:
     """Create database tables if they do not exist and optionally seed sample data."""
