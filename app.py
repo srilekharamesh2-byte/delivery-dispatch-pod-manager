@@ -190,7 +190,7 @@ CUSTOM_CSS = """
 
     section[data-testid="stSidebar"] .stButton button {
         background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%) !important;
-        color: #0F2744 !important;
+        color: #000000 !important;
         font-weight: 700 !important;
         border: none !important;
         border-radius: 10px !important;
