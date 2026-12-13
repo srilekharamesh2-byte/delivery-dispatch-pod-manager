@@ -571,6 +571,24 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 db.init_db(seed=True)
 if "user" not in st.session_state:
     st.session_state.user = None
+    if st.session_state.user is None:
+    st.title("Delivery Dispatch & Proof-of-Delivery Manager")
+    st.subheader("Login")
+
+    role = st.selectbox("Login as", ["Admin", "Rider"])
+    username = st.text_input("Username")
+    password = st.text_input("Password", type="password")
+
+    if st.button("Login"):
+        account = db.authenticate_user(username, password)
+
+        if account and account["role"] == role.lower():
+            st.session_state.user = account
+            st.rerun()
+        else:
+            st.error("Invalid username or password.")
+
+    st.stop()
 
 
 # ---------------------------------------------------------------------------
