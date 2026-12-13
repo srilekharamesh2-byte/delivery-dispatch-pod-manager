@@ -563,6 +563,11 @@ CUSTOM_CSS = """
             font-size: 1.5rem;
         }
     }
+    section[data-testid="stSidebar"] .stButton button {
+    color: #000000 !important;
+    background: #FFFFFF !important;
+    font-weight: 700 !important;
+}
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
