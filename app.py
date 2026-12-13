@@ -569,6 +569,14 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 # Initialize database & sample demonstration data
 db.init_db(seed=True)
+admin_user = os.getenv("ADMIN_USERNAME")
+admin_pass = os.getenv("ADMIN_PASSWORD")
+
+if admin_user and admin_pass:
+    try:
+        db.create_user_account(admin_user, admin_pass, "admin")
+    except Exception:
+        pass
 if "user" not in st.session_state:
     st.session_state.user = None
     if st.session_state.user is None:
