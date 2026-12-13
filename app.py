@@ -582,23 +582,27 @@ if "user" not in st.session_state:
     st.title("Delivery Dispatch & Proof-of-Delivery Manager")
     st.subheader("Login")
 
+    if st.session_state.user is None:
+    st.title("Delivery Dispatch & Proof-of-Delivery Manager")
+    st.subheader("Login")
+
     role = st.selectbox("Login as", ["Admin", "Rider"])
     username = st.text_input("Username")
     password = st.text_input("Password", type="password")
 
     if st.button("Login"):
-    if not username.strip() or not password:
-        st.error("Please enter both username and password.")
-    else:
-        account = db.authenticate_user(username.strip(), password)
-
-        if account and account["role"] == role.lower():
-            st.session_state.user = account
-            st.rerun()
+        if not username.strip() or not password:
+            st.error("Please enter both username and password.")
         else:
-            st.error("Invalid username or password.")
+            account = db.authenticate_user(username.strip(), password)
 
-st.stop()
+            if account and account["role"] == role.lower():
+                st.session_state.user = account
+                st.rerun()
+            else:
+                st.error("Invalid username or password.")
+
+    st.stop()
 
 
 # ---------------------------------------------------------------------------
