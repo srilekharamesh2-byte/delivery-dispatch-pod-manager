@@ -812,10 +812,7 @@ with st.sidebar:
         label_visibility="collapsed",
     )
     page = NAV_ITEMS[selected_nav]
-       
-
-
-    sidebar_metrics = db.get_dashboard_metrics()
+       sidebar_metrics = db.get_dashboard_metrics()
     st.markdown('<div class="sidebar-section-label" style="margin-top:0.85rem;">Live Operations Pulse</div>', unsafe_allow_html=True)
     st.markdown(
         f"""
@@ -840,6 +837,11 @@ with st.sidebar:
         """,
         unsafe_allow_html=True,
     )
+        st.divider()
+
+        if st.button("🚪 Logout", use_container_width=True):
+          st.session_state.user = None
+          st.rerun()
 
     st.markdown("<div style='height:0.65rem'></div>", unsafe_allow_html=True)
     with st.expander("⚙️ Demo Data Controls"):
