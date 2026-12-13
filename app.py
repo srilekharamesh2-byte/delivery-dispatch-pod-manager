@@ -837,9 +837,8 @@ with st.sidebar:
         """,
         unsafe_allow_html=True,
     )
-        st.divider()
-
-        if st.button("🚪 Logout", use_container_width=True):
+     st.divider()
+       if st.button("🚪 Logout", use_container_width=True):
           st.session_state.user = None
           st.rerun()
 
