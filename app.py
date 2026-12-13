@@ -569,8 +569,8 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 # Initialize database & sample demonstration data
 db.init_db(seed=True)
-admin_user = os.getenv("ADMIN_USERNAME")
-admin_pass = os.getenv("ADMIN_PASSWORD")
+admin_user = st.secrets.get("ADMIN_USERNAME", "")
+admin_pass = st.secrets.get("ADMIN_PASSWORD", "")
 
 if admin_user and admin_pass:
     try:
