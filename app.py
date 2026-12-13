@@ -784,7 +784,7 @@ NAV_ITEMS = {
     "📈 Reports & Export": "Reports & Export",
 }
 with st.sidebar:
-        st.markdown("### 👤 Admin")
+    st.markdown("### 👤 Admin")
     st.caption("Srilekha")
     st.divider()
      
